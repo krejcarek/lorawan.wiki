@@ -24,7 +24,7 @@ test:18.206.59.38:3000
 
 ---------------InfluxDb https://techviewleo.com/how-to-install-influxdb-on-amazon-linux/
 
-cat <<EOF | sudo tee /etc/yum.repos.d/influxdb.repo [influxdb] name = InfluxDB Repository - RHEL 7 baseurl = https://repos.influxdata.com/rhel/7/x86_64/stable enabled = 1 gpgcheck = 1 gpgkey = https://repos.influxdata.com/influxdb.key EOF
+`cat <<EOF | sudo tee /etc/yum.repos.d/influxdb.repo [influxdb] name = InfluxDB Repository - RHEL 7 baseurl = https://repos.influxdata.com/rhel/7/x86_64/stable enabled = 1 gpgcheck = 1 gpgkey = https://repos.influxdata.com/influxdb.key EOF`
 
 `sudo yum install influxdb`
 
@@ -34,7 +34,7 @@ cat <<EOF | sudo tee /etc/yum.repos.d/influxdb.repo [influxdb] name = InfluxDB R
 
 ---------------set up database https://aws.amazon.com/blogs/iot/influxdb-and-grafana-with-aws-iot-to-visualize-time-series-data/
 
-influx create database tracker create user awsblog with password 'awsblog'
+`influx create database tracker create user awsblog with password 'awsblog'`
 
 -----------------Telegraf https://community.influxdata.com/t/send-sensor-data-to-influxdb-deployed-on-aws-via-mqtt/15393/2 
 
@@ -79,7 +79,9 @@ password_file /etc/mosquitto/passwd
 listener 1883 localhost
 listener 8883
 
-certfile /etc/letsencrypt/live/vitorlasbalaton.hu/cert.pem cafile /etc/letsencrypt/live/vitorlasbalaton.hu/chain.pem keyfile /etc/letsencrypt/live/vitorlasbalaton.hu/privkey.pem
+certfile /etc/letsencrypt/live/vitorlasbalaton.hu/cert.pem 
+cafile /etc/letsencrypt/live/vitorlasbalaton.hu/chain.pem 
+keyfile /etc/letsencrypt/live/vitorlasbalaton.hu/privkey.pem
 
 `sudo nano /etc/systemd/system/multi-user.target.wants/mosquitto.service `
 Look for a line that says User=mosquitto and remove it, then save and exit the file.
