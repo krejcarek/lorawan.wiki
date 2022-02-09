@@ -22,7 +22,8 @@ EC2 setup:
 
 `sudo systemctl enable grafana-server.service`
 
-test:18.206.59.38:3000
+test: http://vitorlasbalaton.hu:3000
+https://grafana.com/docs/grafana/latest/auth/grafana/#anonymous-authentication
 
 ---------------InfluxDb https://techviewleo.com/how-to-install-influxdb-on-amazon-linux/
 
