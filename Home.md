@@ -36,7 +36,9 @@ test:18.206.59.38:3000
 
 ---------------set up database https://aws.amazon.com/blogs/iot/influxdb-and-grafana-with-aws-iot-to-visualize-time-series-data/
 
-`influx create database tracker create user awsblog with password 'awsblog'`
+`influx 
+create database tracker 
+create user awsblog with password 'awsblog'`
 
 -----------------Telegraf https://community.influxdata.com/t/send-sensor-data-to-influxdb-deployed-on-aws-via-mqtt/15393/2 
 
