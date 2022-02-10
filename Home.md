@@ -27,6 +27,7 @@ test: http://vitorlasbalaton.hu:3000
 https://grafana.com/docs/grafana/latest/auth/grafana/#anonymous-authentication
 
 ---------------InfluxDb https://techviewleo.com/how-to-install-influxdb-on-amazon-linux/
+InfluxDB data concept: https://docs.influxdata.com/influxdb/v2.0/reference/key-concepts/data-elements/
 
 `cat <<EOF | sudo tee /etc/yum.repos.d/influxdb.repo [influxdb] name = InfluxDB Repository - RHEL 7 baseurl = https://repos.influxdata.com/rhel/7/x86_64/stable enabled = 1 gpgcheck = 1 gpgkey = https://repos.influxdata.com/influxdb.key EOF`
 
@@ -46,6 +47,10 @@ https://grafana.com/docs/grafana/latest/auth/grafana/#anonymous-authentication
 
 -----------------Telegraf https://community.influxdata.com/t/send-sensor-data-to-influxdb-deployed-on-aws-via-mqtt/15393/2 
 
+JSON parsing: https://www.influxdata.com/blog/how-parse-json-telegraf-influxdb-cloud/
+https://github.com/influxdata/telegraf/tree/master/plugins/parsers/json_v2
+
+
 `sudo yum install telegraf`
 
 `sudo systemctl start telegraf`
@@ -60,11 +65,49 @@ database = "tracker" username = "awsblog" password = "awsblog"
 
 [[outputs.file]] files = ["stdout", "/tmp/metrics.out"]
 
-[[inputs.mqtt_consumer]] servers = ["tcp://127.0.0.1:1883"]
+`servers = ["tcp://127.0.0.1:1883"]`
+`topics = ["tracker/#"]`
+`data_format = "json_v2"`
+`username = "loriot"`
+`password = "loriot"`
 
-topics = ["tracker", "tracker/#",]
-
-username = "loriot" password = "loriot"
+`[[inputs.mqtt_consumer.json_v2]]`
+        `timestamp_path = "ts"`
+        `timestamp_format = "unix_ms"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "cmd"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "EUI"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "port"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "ackRequested"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "msgType"`
+`[[inputs.mqtt_consumer.json_v2.tag]]`
+        `path = "offline"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "bat"`
+        `type = "float"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "seqdn"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "seqno"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "freq"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "data"`
+        `type = "string"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+`        path = "fcnt"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "seqq"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "gweui"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "sf"`
+`[[inputs.mqtt_consumer.json_v2.field]]`
+        `path = "toa"`
 
 -----------------Mosquitto https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-the-mosquitto-mqtt-messaging-broker-on-centos-7 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/SSL-on-amazon-linux-2.html#ssl_test
 
